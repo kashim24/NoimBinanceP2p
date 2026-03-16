@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Form</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#0088cc,#005f8c);
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:white;
+padding:30px;
+width:350px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+input, textarea{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ddd;
+border-radius:6px;
+font-size:15px;
+transition:0.3s;
+}
+
+input:focus, textarea:focus{
+border-color:#0088cc;
+outline:none;
+box-shadow:0 0 5px rgba(0,136,204,0.3);
+}
+
+button{
+width:100%;
+padding:12px;
+background:#0088cc;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#006fa3;
+}
+
+.success{
+text-align:center;
+color:green;
+margin-top:10px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Noim Binance p2p</h2>
+
+<form method="post">
+
+<input type="text" name="name" placeholder="Your Name" required>
+
+<textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+
+<button type="submit">Send</button>
+
+</form>
+
+<?php
+
+function sendTelegram($msg){
+
+$token="YOUR_BOT_TOKEN";
+$chat="YOUR_CHAT_ID";
+
+$url="https://api.telegram.org/bot$token/sendMessage";
+
+$data=[
+"chat_id"=>$chat,
+"text"=>$msg
+];
+
+$ch=curl_init($url);
+curl_setopt($ch,CURLOPT_POST,true);
+curl_setopt($ch,CURLOPT_POSTFIELDS,$data);
+curl_setopt($ch,CURLOPT_RETURNTRANSFER,true);
+curl_exec($ch);
+curl_close($ch);
+
+}
+
+if(isset($_POST['name']) && isset($_POST['message'])){
+
+$name=$_POST['name'];
+$message=$_POST['message'];
+
+$text="📩 New Message\n\n";
+$text.="Name: $name\n";
+$text.="Message: $message";
+
+sendTelegram($text);
+
+echo "<p class='success'>Message Sent Successfully</p>";
+
+}
+
+?>
+
+</div>
+
+</body>
+</html>
